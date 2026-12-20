@@ -1,0 +1,27 @@
+{
+  "fonte": "World Bank, World Development Indicators (API v2)",
+  "endpoint": "https://api.worldbank.org/v2",
+  "inicio_coleta_utc": "2026-12-20T20:55:59+00:00",
+  "periodo": [
+    1990,
+    2020
+  ],
+  "indicadores": {
+    "SP.POP.TOTL": "populacao_total",
+    "NY.GDP.PCAP.PP.KD": "pib_per_capita_ppc",
+    "IT.NET.USER.ZS": "usuarios_internet_pct"
+  },
+  "licenca_por_indicador": {
+    "SP.POP.TOTL": "CC BY-4.0",
+    "NY.GDP.PCAP.PP.KD": "CC BY-4.0",
+    "IT.NET.USER.ZS": "CC BY-4.0"
+  },
+  "ultima_atualizacao_por_indicador": {
+    "SP.POP.TOTL": "2026-12-16",
+    "NY.GDP.PCAP.PP.KD": "2026-12-16",
+    "IT.NET.USER.ZS": "2026-12-16"
+  },
+  "observacao_grupo_renda": "Classificação de renda vigente na data da coleta, não a histórica.",
+  "linhas_indicadores": 24738,
+  "linhas_paises": 296
+}

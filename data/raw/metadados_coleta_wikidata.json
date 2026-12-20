@@ -1,0 +1,32 @@
+{
+  "fonte": "Wikidata Query Service",
+  "endpoint": "https://query.wikidata.org/sparql",
+  "licenca": "CC0 1.0 (dados estruturados do Wikidata)",
+  "inicio_coleta_utc": "2026-12-20T20:31:38+00:00",
+  "periodo": [
+    1990,
+    2020
+  ],
+  "tamanho_lote_obras": 400,
+  "identificadores": {
+    "obra_literaria": "Q7725634",
+    "romance": "Q8261",
+    "pais_de_origem": "P495",
+    "data_de_publicacao": "P577",
+    "lingua_da_obra": "P407",
+    "continente": "P30",
+    "codigo_iso_alfa3": "P298",
+    "data_de_extincao": "P576"
+  },
+  "consulta_etapa_a_exemplo": "\nSELECT ?obra ?data WHERE {\n  ?obra wdt:P31 wd:Q7725634 ;\n        wdt:P577 ?data .\n  FILTER(?data >= \"1990-01-01T00:00:00Z\"^^xsd:dateTime\n         && ?data < \"1991-01-01T00:00:00Z\"^^xsd:dateTime)\n}\n",
+  "consulta_etapa_b_exemplo": "\nSELECT ?obra ?data ?precisao_data ?pais ?lingua WHERE {\n  VALUES ?obra { wd:Q155 }\n  ?obra p:P577/psv:P577 ?no_data .\n  ?no_data wikibase:timeValue ?data ;\n           wikibase:timePrecision ?precisao_data .\n  OPTIONAL { ?obra wdt:P495 ?pais . }\n  OPTIONAL { ?obra wdt:P407 ?lingua . }\n}\n",
+  "consulta_rotulos": "\nSELECT ?item (SAMPLE(?pt) AS ?rotulo_pt) (SAMPLE(?en) AS ?rotulo_en)\n       (GROUP_CONCAT(DISTINCT ?iso; separator=\"|\") AS ?iso3)\n       (GROUP_CONCAT(DISTINCT STR(?fim); separator=\"|\") AS ?data_extincao)\nWHERE {\n  VALUES ?item { wd:Q155 }\n  OPTIONAL { ?item rdfs:label ?pt FILTER(LANG(?pt) = \"pt\") }\n  OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en) = \"en\") }\n  OPTIONAL { ?item wdt:P298 ?iso . }\n  OPTIONAL { ?item wdt:P576 ?fim . }\n}\nGROUP BY ?item\n",
+  "linhas_obras": 90953,
+  "obras_distintas": 86135,
+  "linhas_rotulos": 516,
+  "versoes": {
+    "python": "3.13.18",
+    "pandas": "2.2.3",
+    "requests": "2.34.2"
+  }
+}
